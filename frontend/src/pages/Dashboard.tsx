@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { authFetch } from "../api";
 
 function Dashboard() {
   const [customerCount, setCustomerCount] = useState(0);
@@ -7,13 +8,13 @@ function Dashboard() {
   const [totalStock, setTotalStock] = useState(0);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/customers")
+    authFetch(`/api/customers`)
       .then((response) => response.json())
       .then((data) => {
         setCustomerCount(data.customers.length);
       });
 
-    fetch("http://127.0.0.1:5000/api/products")
+    authFetch(`/api/products`)
       .then((response) => response.json())
       .then((data) => {
         setProductCount(data.products.length);
@@ -27,7 +28,7 @@ function Dashboard() {
         setTotalStock(stock);
       });
 
-    fetch("http://127.0.0.1:5000/api/orders")
+    authFetch(`/api/orders`)
       .then((response) => response.json())
       .then((data) => {
         setOrderCount(data.orders.length);

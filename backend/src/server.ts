@@ -3,21 +3,32 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { pool } from "./db/database";
+import authRoutes from "./routes/authRoutes";
 import customerRoutes from "./routes/customerRoutes";
 import productRoutes from "./routes/productRoutes";
 import inventoryRoutes from "./routes/inventoryRoutes";
 import orderRoutes from "./routes/orderRoutes";
+import { requireAuth } from "./middleware/authMiddleware";
 
 dotenv.config();
 
 const app = express();
 
-app.use(cors());
+const allowedOrigin = process.env.CORS_ORIGIN;
+
+app.use(
+  cors(
+    allowedOrigin
+      ? { origin: allowedOrigin }
+      : undefined
+  )
+);
 app.use(express.json());
-app.use("/api/customers", customerRoutes);
-app.use("/api/products", productRoutes);
-app.use("/api/inventory", inventoryRoutes);
-app.use("/api/orders", orderRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/customers", requireAuth, customerRoutes);
+app.use("/api/products", requireAuth, productRoutes);
+app.use("/api/inventory", requireAuth, inventoryRoutes);
+app.use("/api/orders", requireAuth, orderRoutes);
 
 app.get("/", (req, res) => {
   res.json({
@@ -31,7 +42,7 @@ pool.query("SELECT NOW()")
   .then(() => {
     console.log("✅ Database connection successful");
   })
-  .catch((error) => {
+  .catch((error: Error) => {
     console.error("❌ Database connection failed:", error);
   });
 

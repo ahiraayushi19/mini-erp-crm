@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { authFetch } from "../api";
 
 interface Customer {
   id: number;
@@ -19,7 +20,7 @@ function Customers() {
   const [address, setAddress] = useState("");
 
   const fetchCustomers = () => {
-    fetch("http://127.0.0.1:5000/api/customers")
+    authFetch(`/api/customers`)
       .then((response) => response.json())
       .then((data) => {
         setCustomers(data.customers);
@@ -39,8 +40,8 @@ function Customers() {
     event.preventDefault();
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:5000/api/customers",
+      const response = await authFetch(
+        `/api/customers`,
         {
           method: "POST",
           headers: {

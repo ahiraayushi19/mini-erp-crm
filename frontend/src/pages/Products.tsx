@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { authFetch } from "../api";
 
 interface Product {
   id: number;
@@ -20,7 +21,7 @@ function Products() {
   const [stockQuantity, setStockQuantity] = useState("");
 
   const fetchProducts = () => {
-    fetch("http://127.0.0.1:5000/api/products")
+    authFetch(`/api/products`)
       .then((response) => response.json())
       .then((data) => {
         setProducts(data.products);
@@ -40,8 +41,8 @@ function Products() {
     event.preventDefault();
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:5000/api/products",
+      const response = await authFetch(
+        `/api/products`,
         {
           method: "POST",
           headers: {

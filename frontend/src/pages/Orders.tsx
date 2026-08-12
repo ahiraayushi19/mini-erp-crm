@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { authFetch } from "../api";
 
 interface Customer {
   id: number;
@@ -32,13 +33,13 @@ function Orders() {
 
   const fetchData = () => {
     Promise.all([
-      fetch("http://127.0.0.1:5000/api/orders").then((response) =>
+      authFetch(`/api/orders`).then((response) =>
         response.json()
       ),
-      fetch("http://127.0.0.1:5000/api/customers").then((response) =>
+      authFetch(`/api/customers`).then((response) =>
         response.json()
       ),
-      fetch("http://127.0.0.1:5000/api/products").then((response) =>
+      authFetch(`/api/products`).then((response) =>
         response.json()
       ),
     ])
@@ -62,8 +63,8 @@ function Orders() {
     event.preventDefault();
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:5000/api/orders",
+      const response = await authFetch(
+        `/api/orders`,
         {
           method: "POST",
           headers: {

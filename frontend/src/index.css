@@ -189,3 +189,49 @@ tr:hover {
     grid-template-columns: 1fr;
   }
 }
+.main header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.user-menu button {
+  background: #e2e8f0;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+
+.user-menu button:hover {
+  background: #cbd5e1;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+}
+
+.auth-page .form-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.form-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  margin: 0 0 10px;
+}

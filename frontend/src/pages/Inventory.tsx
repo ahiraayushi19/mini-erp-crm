@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { authFetch } from "../api";
 
 interface Product {
   id: number;
@@ -25,10 +26,10 @@ function Inventory() {
 
   const fetchData = () => {
     Promise.all([
-      fetch("http://127.0.0.1:5000/api/inventory/history").then((response) =>
+      authFetch(`/api/inventory/history`).then((response) =>
         response.json()
       ),
-      fetch("http://127.0.0.1:5000/api/products").then((response) =>
+      authFetch(`/api/products`).then((response) =>
         response.json()
       ),
     ])
@@ -54,8 +55,8 @@ function Inventory() {
     }
 
     try {
-      const response = await fetch(
-        `http://127.0.0.1:5000/api/inventory/${type}`,
+      const response = await authFetch(
+        `/api/inventory/${type}`,
         {
           method: "POST",
           headers: {
